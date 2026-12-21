@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>木と珈琲 ほとり｜作例（架空の店舗）</title>
+<meta name="description" content="ホームページ制作の作例です。店舗名・メニュー・住所はすべて架空のものです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#5b3d2a;--latte:#c98b4a;--cream:#f8f2ea;--sand:#efe4d6;--ink:#3a2c22;--sub:#7a6858;--line:#e3d6c5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.9}
+.min{font-family:"Shippori Mincho",serif}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.demo-bar{background:#2b2b2b;color:#fff;font-size:12px;text-align:center;padding:6px 10px}
+.demo-bar a{color:#ffd84d}
+
+header{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:18px 22px}
+.logo{font-size:22px;font-weight:700;text-decoration:none;letter-spacing:.08em}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--sub);font-family:"Noto Sans JP",sans-serif}
+header nav{display:flex;gap:20px;font-size:14px}
+header nav a{text-decoration:none;color:var(--sub)}
+
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:
+  radial-gradient(ellipse at 30% 20%,rgba(255,220,170,.35),transparent 55%),
+  linear-gradient(160deg,#4a3122 0%,#7a5236 55%,#a8774f 100%);background-size:cover;background-position:center}
+.hero.has-photo{background:linear-gradient(rgba(40,26,18,.45),rgba(40,26,18,.55)),url(img/hero-web.jpg) center/cover no-repeat,#5b3d2a}
+.hero.has-photo svg.steam{display:none}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero svg.steam{position:absolute;width:220px;opacity:.18;right:8%;bottom:6%}
+.hero h1{font-size:clamp(34px,7vw,64px);letter-spacing:.12em;font-weight:700}
+.hero p{margin-top:14px;font-size:16px;letter-spacing:.1em;opacity:.92}
+.hero .reserve{display:inline-block;margin-top:34px;background:#fff;color:var(--brown);text-decoration:none;font-weight:700;padding:14px 34px;border-radius:999px}
+
+section{padding:88px 0}
+.head{text-align:center;margin-bottom:42px}
+.head .en{font-size:12px;letter-spacing:.35em;color:var(--latte)}
+.head h2{font-size:clamp(24px,4vw,30px);margin-top:4px}
+
+.concept{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.concept .pic{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(170deg,#d9c2a5,#b98d63);position:relative;overflow:hidden}
+.concept .pic svg{position:absolute;inset:0;margin:auto;width:60%}
+.concept .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.concept h3{font-size:24px;line-height:1.7;margin-bottom:16px}
+.concept p{color:var(--sub)}
+
+.menu{background:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.menu-col h3{font-size:18px;border-bottom:2px solid var(--latte);padding-bottom:6px;margin-bottom:12px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.item span:last-child{white-space:nowrap;font-weight:500}
+.item small{display:block;color:var(--sub);font-size:12px}
+.menu .note{text-align:center;color:var(--sub);font-size:13px;margin-top:22px}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.info table{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.info th{width:30%;color:var(--sub);font-weight:500}
+.map{border-radius:6px;background:var(--sand);min-height:260px;display:grid;place-items:center;position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;position:absolute;inset:0}
+.map span{position:relative;background:#fff;padding:6px 14px;border-radius:999px;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+.reserve-sec{background:var(--brown);color:#fff;text-align:center}
+.reserve-sec p{opacity:.85;margin-top:6px}
+.reserve-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.reserve-btns a{text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;min-width:220px}
+.b-line{background:#06c755;color:#fff}
+.b-tel{background:#fff;color:var(--brown)}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:26px}
+
+@media(max-width:720px){
+  header nav{display:none}
+  .concept,.info-grid{grid-template-columns:1fr;gap:28px}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">これはホームページ制作の作例です。店舗名・メニュー・住所・電話番号はすべて架空で、写真はAIで作ったイメージです。 <a href="../../">← えんとつの作例一覧へ戻る</a></div>
+
+<header>
+  <a class="logo min" href="#">木と珈琲 ほとり<small>KI TO COFFEE HOTORI</small></a>
+  <nav><a href="#concept">はじめに</a><a href="#menu">メニュー</a><a href="#info">店舗情報</a><a href="#reserve">ご予約</a></nav>
+</header>
+
+<section class="hero has-photo" style="padding:0">
+  <div>
+    <h1 class="min">川のほとりで、<br>ひと息。</h1>
+    <p>自家焙煎の珈琲と、季節の焼き菓子の店</p>
+    <a class="reserve" href="#reserve">席を予約する</a>
+  </div>
+  <svg class="steam" viewBox="0 0 100 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M30 10c-8 10 8 18 0 28M50 4c-8 10 8 18 0 28M70 10c-8 10 8 18 0 28"/><path d="M14 52h66v26a28 28 0 0 1-28 28h-10a28 28 0 0 1-28-28z"/><path d="M80 60h6a10 10 0 0 1 0 20h-8"/></svg>
+</section>
+
+<section id="concept">
+  <div class="wrap concept">
+    <div class="pic">
+      <img src="img/concept-web.jpg" alt="ハンドドリップで珈琲を淹れている様子（イメージ）" loading="lazy" onerror="this.remove()">
+      <svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="3"><circle cx="60" cy="60" r="40" opacity=".5"/><path d="M38 62h44v10a16 16 0 0 1-16 16H54a16 16 0 0 1-16-16z" fill="rgba(255,255,255,.25)"/><path d="M82 66h4a6 6 0 0 1 0 12h-5"/><path d="M50 42c-4 5 4 8 0 13M60 38c-4 5 4 8 0 13M70 42c-4 5 4 8 0 13" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="head" style="text-align:left;margin-bottom:18px"><div class="en">CONCEPT</div></div>
+      <h3 class="min">一杯ずつ、<br>ていねいに淹れています。</h3>
+      <p>店主が毎朝少しずつ焙煎する豆を、ハンドドリップでお出ししています。窓から川の流れが見える、席数12の小さなお店です。読書やひとりの時間にも、ゆっくりお過ごしください。</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu">
+  <div class="wrap">
+    <div class="head"><div class="en">MENU</div><h2 class="min">メニュー</h2></div>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <h3 class="min">珈琲</h3>
+        <div class="item"><span>ほとりブレンド<small>深煎り・すっきりした苦み</small></span><span>¥550</span></div>
+        <div class="item"><span>本日のシングルオリジン<small>産地は黒板でご案内します</small></span><span>¥650</span></div>
+        <div class="item"><span>カフェオレ<small>ホット／アイス</small></span><span>¥600</span></div>
+      </div>
+      <div class="menu-col">
+        <h3 class="min">焼き菓子</h3>
+        <div class="item"><span>季節のタルト<small>冬はりんごとシナモン</small></span><span>¥520</span></div>
+        <div class="item"><span>バターサンド</span><span>¥380</span></div>
+        <div class="item"><span>本日のケーキセット<small>お好きな珈琲と一緒に</small></span><span>¥950</span></div>
+      </div>
+      <div class="menu-col">
+        <h3 class="min">お持ち帰り</h3>
+        <div class="item"><span>珈琲豆 100g<small>挽き方を選べます</small></span><span>¥900〜</span></div>
+        <div class="item"><span>ドリップバッグ 5個入り</span><span>¥800</span></div>
+        <div class="item"><span>焼き菓子の詰め合わせ</span><span>¥1,500</span></div>
+      </div>
+    </div>
+    <p class="note">価格はすべて税込です。（架空のメニューです）</p>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="head"><div class="en">INFORMATION</div><h2 class="min">店舗情報</h2></div>
+    <div class="info-grid">
+      <div class="info">
+        <table>
+          <tr><th>営業時間</th><td>10:00〜18:00（L.O. 17:30）</td></tr>
+          <tr><th>定休日</th><td>水曜日・第3木曜日</td></tr>
+          <tr><th>席数</th><td>12席（テーブル8・カウンター4）</td></tr>
+          <tr><th>住所</th><td>北海道〇〇市〇〇町1-2-3（架空）</td></tr>
+          <tr><th>駐車場</th><td>3台</td></tr>
+          <tr><th>お支払い</th><td>現金・各種カード・QRコード決済</td></tr>
+        </table>
+      </div>
+      <div class="map" aria-label="店舗周辺の簡単な地図（イメージ）">
+        <svg viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M0 170 C80 150 140 200 220 175 S340 140 400 160 L400 200 C330 185 260 220 200 212 S70 190 0 210Z" fill="#b9d3e6"/><path d="M0 90H400M150 0V260M300 0V260" stroke="#fff" stroke-width="10"/></svg>
+        <span>● 木と珈琲 ほとり</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve" class="reserve-sec">
+  <div class="wrap">
+    <h2 class="min">ご予約・お問い合わせ</h2>
+    <p>お席のご予約は、LINEかお電話で承っています。</p>
+    <div class="reserve-btns">
+      <a class="b-line" href="#reserve" onclick="return false">LINEで予約する（作例）</a>
+      <a class="b-tel" href="#reserve" onclick="return false">電話する（作例）</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 木と珈琲 ほとり（架空の店舗）　｜　制作：えんとつ</footer>
+</body>
+</html>

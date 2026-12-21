@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>えんとつ｜Python自動化・ホームページ制作</title>
+<meta name="description" content="北海道在住のえんとつです。Pythonによる業務の自動化（PDF・Excel・集計）と、ホームページ・LP・小規模なネットショップの制作をお受けしています。">
+<meta property="og:title" content="えんとつ｜Python自動化・ホームページ制作">
+<meta property="og:description" content="手作業を、ボタン1つに。PDF・Excelの自動化とホームページ制作。">
+<meta property="og:image" content="img/work1-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2f6fd6; --navy:#1d3f8f; --ink:#1f2a44; --sub:#5a6680;
+  --bg:#f4f6fa; --line:#d9dee8; --yellow:#ffd84d; --white:#fff;
+  --radius:16px; --shadow:0 4px 18px rgba(31,42,68,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:var(--white);line-height:1.8;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ヘッダー */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--blue)}
+.nav-cta{background:var(--blue);color:#fff !important;padding:7px 16px;border-radius:999px}
+
+/* ファーストビュー */
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.3;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{font-size:18px;opacity:.92;max-width:620px}
+.hero .pillars{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .pillars span{background:#fff;color:var(--navy);font-weight:700;padding:8px 18px;border-radius:10px;font-size:15px}
+.btn{display:inline-block;margin-top:32px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 30px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-1px)}
+
+/* セクション共通 */
+section{padding:84px 0}
+section.alt{background:var(--bg)}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .en{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:13px}
+.sec-head h2{font-size:clamp(26px,4vw,34px);font-weight:900;margin-top:4px}
+.sec-head p{color:var(--sub);margin-top:8px}
+
+/* できること */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card .icon{width:54px;height:54px;border-radius:14px;background:#e8f0fd;display:grid;place-items:center;margin-bottom:16px}
+.card .icon svg{width:30px;height:30px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--sub);font-size:15px}
+.card ul{margin-top:12px;padding-left:1.2em;font-size:14px;color:var(--ink)}
+
+/* 作例 */
+.work{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);margin-bottom:28px}
+.work.reverse{grid-template-columns:1fr 1.1fr}
+.work.reverse .work-img{order:2}
+.work-img{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.work .label{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:#e8f0fd;padding:3px 12px;border-radius:999px}
+.work h3{font-size:22px;margin:10px 0 8px;line-height:1.5}
+.work p{color:var(--sub);font-size:15px}
+.ba{display:flex;align-items:center;gap:14px;margin:18px 0;flex-wrap:wrap}
+.ba div{background:var(--bg);border-radius:12px;padding:10px 16px;text-align:center}
+.ba small{display:block;font-size:12px;color:var(--sub)}
+.ba b{font-size:24px;font-weight:900}
+.ba .after b{color:var(--blue)}
+.ba .arrow{color:var(--blue);font-size:22px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--sub)}
+.work .more{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;text-decoration:none}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+.mock{background:linear-gradient(160deg,#f5ede3,#e9dccb);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.mock .phone{width:42%;aspect-ratio:9/18;background:#fff;border-radius:18px;border:6px solid #2b2b2b;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:flex;flex-direction:column}
+.mock .phone .top{flex:0 0 44%;background:linear-gradient(160deg,#6b4a32,#a8774f);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;text-align:center;line-height:1.4}
+.mock .phone .rows{padding:8px;display:grid;gap:6px}
+.mock .phone .rows i{display:block;height:8px;border-radius:4px;background:#eee}
+.mock .phone .rows i:nth-child(2){width:70%}
+.mock .phone .rows i.btn2{height:18px;background:#c98b4a;width:60%;margin:4px auto 0}
+.mock .pc{position:absolute;left:8%;bottom:14%;width:46%;aspect-ratio:16/10;background:#fff;border:5px solid #2b2b2b;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.mock .pc .top{height:55%;background:linear-gradient(160deg,#6b4a32,#a8774f)}
+.mock .pc .rows{padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mock .pc .rows i{height:16px;background:#eee;border-radius:3px}
+.mock .phone{position:absolute;right:12%;bottom:8%;width:26%}
+.self{background:linear-gradient(135deg,var(--navy),var(--blue));aspect-ratio:4/3;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.self .row{display:flex;justify-content:space-between;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;font-size:15px}
+.self .row b{color:var(--yellow)}
+
+/* 料金 */
+.price{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.price th,.price td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.price th{background:var(--navy);color:#fff;font-weight:700}
+.price td:last-child{font-weight:700;color:var(--blue);white-space:nowrap}
+.price-note{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* 進め方 */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
+.step{background:#fff;border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:22px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center}
+.step h3{font-size:18px;margin:6px 0}
+.step p{font-size:14px;color:var(--sub)}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;gap:10px}
+summary::before{content:"Q";color:var(--blue);font-weight:900}
+summary::-webkit-details-marker{display:none}
+details p{margin-top:10px;color:var(--sub);font-size:15px;padding-left:22px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;text-align:center}
+.cta h2{font-size:clamp(24px,4vw,32px);font-weight:900}
+.cta p{opacity:.9;margin-top:8px}
+footer{background:#14244f;color:rgba(255,255,255,.7);text-align:center;font-size:13px;padding:24px 0}
+
+@media (max-width:760px){
+  nav ul li:not(:last-child){display:none}
+  .hero{padding:60px 0 70px}
+  .work,.work.reverse{grid-template-columns:1fr;padding:20px}
+  .work.reverse .work-img{order:0}
+  section{padding:64px 0}
+  .price th,.price td{padding:12px 14px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="えんとつ トップへ">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="10" width="9" height="20" rx="1.5" fill="#2f6fd6"/><rect x="7" y="7" width="13" height="4" rx="1.5" fill="#1d3f8f"/><circle cx="21" cy="5" r="3" fill="#c9d6ee"/><circle cx="26" cy="3" r="2" fill="#dfe7f5"/></svg>
+      えんとつ
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#service">できること</a></li>
+        <li><a href="#works">作例</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#flow">進め方</a></li>
+        <li><a class="nav-cta" href="#contact">ご相談</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">北海道在住・在宅でお受けしています</span>
+    <h1>手作業を、<br><em>ボタン1つ</em>に。</h1>
+    <p>毎月のPDFやExcelの入力・集計を自動化するツールと、お店や事業のホームページを作っています。専門用語はなるべく使わず、分かりやすくご説明します。</p>
+    <div class="pillars"><span>Pythonで業務の自動化</span><span>ホームページ・LP制作</span></div>
+    <a class="btn" href="#works">作例を見る</a>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">SERVICE</div><h2>できること</h2><p>「毎月同じ作業に時間がかかる」「お店のサイトがほしい」をかたちにします。</p></div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 18h5"/></svg></div>
+        <h3>業務の自動化</h3>
+        <p>Pythonで、くり返しの作業をツールにします。</p>
+        <ul><li>請求書・領収書PDFをExcelに転記</li><li>複数のExcel・CSVの集計や整形</li><li>Webから情報を集めて一覧にする</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+        <h3>ホームページ・LP制作</h3>
+        <p>スマホで見やすい、お店や事業の紹介サイトを作ります。</p>
+        <ul><li>1ページのLP・紹介ページ</li><li>WordPressのサイト（3〜5ページ）</li><li>公開後の更新方法の説明つき</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fd6" stroke-width="2" stroke-linecap="round"><path d="M3 4h2l2.4 11h10.2L20 8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div>
+        <h3>小さなネットショップ</h3>
+        <p>BASE・STORESなどを使って、商品をネットで売れるようにします。</p>
+        <ul><li>開設・デザイン・商品登録</li><li>決済・送料の設定</li><li>注文データのExcel整理もご相談可</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">WORKS</div><h2>作例</h2><p>すべて自主制作の作例です。データや店舗はすべて架空のものを使っています。</p></div>
+
+    <article class="work">
+      <div class="work-img"><img src="img/work1-cover.jpg" alt="請求書・領収書のPDFをExcelに自動で転記するツールの紹介画像" loading="lazy"></div>
+      <div>
+        <span class="label">作例① 業務の自動化</span>
+        <h3>請求書・領収書のPDFを<br>Excelに自動で転記するツール</h3>
+        <p>フォルダにPDFを入れてダブルクリックするだけで、発行日・発行元・登録番号・税額・合計を1枚＝1行のExcelにまとめます。登録番号の抜けや、金額が合わない行は黄色でお知らせします。</p>
+        <div class="ba">
+          <div><small>手入力（月30枚）</small><b>約150分</b></div>
+          <span class="arrow">→</span>
+          <div class="after"><small>ツール</small><b>約1秒</b></div>
+        </div>
+        <div class="chips"><span>Python</span><span>pdfplumber</span><span>openpyxl</span><span>制作期間 3日</span></div>
+        <p class="note">※ダミーデータでの計測値です。PDFの種類や枚数によって変わります。</p>
+      </div>
+    </article>
+
+    <article class="work reverse">
+      <div class="work-img">
+        <a href="works/cafe/"><img src="img/work2-cafe.jpg" alt="架空のカフェ「木と珈琲 ほとり」のサイトをパソコンとスマホで表示したイメージ" loading="lazy"></a>
+      </div>
+      <div>
+        <span class="label">作例② ホームページ制作</span>
+        <h3>架空のカフェ「木と珈琲 ほとり」の<br>紹介ページ（LP）</h3>
+        <p>小さなお店のホームページを想定した1ページのサイトです。メニュー・営業時間・アクセス・予約への導線を、スマホでも見やすくまとめました。お店の雰囲気が伝わる配色と余白を大切にしています。</p>
+        <div class="chips"><span>HTML / CSS</span><span>スマホ対応</span><span>1ページ</span></div>
+        <a class="more" href="works/cafe/">実際のページを見る →</a>
+        <p class="note">※店舗名・メニュー・住所はすべて架空です。</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-img">
+        <div class="self">
+          <div class="row">スマホ・パソコンどちらでも <b>見やすく表示</b></div>
+          <div class="row">画像を最小限にして <b>表示が速い</b></div>
+          <div class="row">サーバー代 <b>0円</b>（GitHub Pages）</div>
+        </div>
+      </div>
+      <div>
+        <span class="label">作例③ ホームページ制作</span>
+        <h3>このサイト自体</h3>
+        <p>このポートフォリオサイトも、HTMLとCSSで一から作りました。月額のサーバー代をかけずに公開する方法も、ご予算に合わせてご提案できます。</p>
+        <div class="chips"><span>HTML / CSS</span><span>レスポンシブ</span><span>無料ホスティング</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">PRICE</div><h2>料金の目安</h2><p>内容をお聞きしてから、お見積もりをお出しします。</p></div>
+    <table class="price">
+      <thead><tr><th>内容</th><th>例</th><th>目安（税込）</th></tr></thead>
+      <tbody>
+        <tr><td>小さな自動化</td><td>Excelの集計・整形、ファイル名の一括変更</td><td>5,000円〜</td></tr>
+        <tr><td>自動化（中）</td><td>PDFの読み取り、複数ファイルの統合、Excelマクロ</td><td>10,000円〜</td></tr>
+        <tr><td>LP・1ページのサイト</td><td>お店・サービスの紹介ページ</td><td>10,000円〜</td></tr>
+        <tr><td>WordPressのサイト</td><td>3〜5ページ</td><td>20,000円〜</td></tr>
+        <tr><td>小さなネットショップ</td><td>BASE・STORESなどの開設と商品登録</td><td>15,000円〜</td></tr>
+      </tbody>
+    </table>
+    <p class="price-note">※現在は実績づくりのため、通常より低めの開始価格でお受けしています。ドメイン・サーバー代などの実費は含みません。</p>
+  </div>
+</section>
+
+<section id="flow" class="alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">FLOW</div><h2>進め方</h2></div>
+    <div class="steps">
+      <div class="step"><h3>ご相談</h3><p>今の作業の流れや、困っていることをお聞きします。</p></div>
+      <div class="step"><h3>お見積もり</h3><p>作業の範囲・修正の回数・納期を文章でお伝えします。</p></div>
+      <div class="step"><h3>制作</h3><p>途中で一度ご確認いただき、ご希望とずれていないか確かめます。</p></div>
+      <div class="step"><h3>納品</h3><p>使い方・更新方法の説明をお付けします。納品後の修正にも対応します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="en">FAQ</div><h2>よくある質問</h2></div>
+    <div class="faq">
+      <details><summary>Pythonを知らなくても使えますか？</summary><p>はい。ダブルクリックで動く形や、使い方の説明書をお付けしてお渡しします。</p></details>
+      <details><summary>修正は何回までお願いできますか？</summary><p>無料での修正は2回までを基本にしています。範囲外の追加は、別にお見積もりをお出しします。</p></details>
+      <details><summary>どのくらいで納品できますか？</summary><p>小さな自動化なら1週間前後、LPなら素材をいただいてから1〜2週間が目安です。内容に合わせてご相談します。</p></details>
+      <details><summary>お預けしたデータはどうなりますか？</summary><p>作業にだけ使い、納品後に削除します。記事やSNSに出すことはありません。</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="cta">
+  <div class="wrap">
+    <h2>ご依頼・ご相談はランサーズから</h2>
+    <p>お見積もりは無料です。「こんなことできる？」というご相談だけでも大歓迎です。</p>
+    <a class="btn" href="https://www.lancers.jp/profile/maaa110418" target="_blank" rel="noopener">ランサーズのプロフィールを見る</a>
+  </div>
+</section>
+
+</main>
+
+<footer>© えんとつ　｜　掲載している作例のデータ・店舗はすべて架空のものです</footer>
+
+</body>
+</html>
