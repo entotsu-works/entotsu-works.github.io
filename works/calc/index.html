@@ -22,58 +22,48 @@ body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
 
 <div class="article">
 <h1>サンプルモバイルの特典は「公式」と「紹介」どちらがお得？</h1>
-<p>契約方法とプランを選ぶだけで、公式サイト経由と紹介経由の特典合計額を比べられます。</p>
+<p>契約方法とプランをタップすると、おトクな方がすぐ分かります。</p>
 
 <!-- ▼▼▼ 計算機ここから（WordPressのカスタムHTMLブロックにこの範囲を貼り付け） ▼▼▼ -->
 <div class="tkc" id="tkc">
 <style>
-.tkc{--tkc-main:#1d3f8f;--tkc-accent:#e8590c;--tkc-good:#0b7a43;--tkc-line:#dfe4ee;--tkc-bg:#f6f8fc;
-  max-width:640px;margin:20px auto;border:2px solid var(--tkc-main);border-radius:14px;overflow:hidden;background:#fff;
-  font-size:15px;line-height:1.6;color:#222;box-sizing:border-box}
+.tkc{--tkc-main:#1d3f8f;--tkc-accent:#d9480f;--tkc-line:#d5dbe8;
+  max-width:560px;margin:12px auto;border:1px solid var(--tkc-line);border-radius:10px;overflow:hidden;background:#fff;
+  font-size:14px;line-height:1.45;color:#222;box-sizing:border-box}
 .tkc *{box-sizing:border-box}
-.tkc-head{background:var(--tkc-main);color:#fff;padding:12px 16px;text-align:center}
-.tkc-head .tkc-date{display:inline-block;font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px;margin-bottom:4px}
-.tkc-head .tkc-title{display:block;font-size:17px;font-weight:700}
-.tkc-body{padding:16px}
-.tkc-q{font-weight:700;font-size:14px;margin:0 0 6px}
-.tkc-q span{color:var(--tkc-main)}
-.tkc-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
-.tkc-sw button{font:inherit;font-weight:700;padding:12px 6px;border:2px solid var(--tkc-line);border-radius:10px;background:#fff;color:#555;cursor:pointer;transition:.15s}
-.tkc-sw button[aria-pressed="true"]{border-color:var(--tkc-main);background:var(--tkc-main);color:#fff}
-.tkc-sw button:focus-visible{outline:3px solid #ffbf47}
-.tkc-result{background:var(--tkc-bg);border-radius:12px;padding:12px;margin-top:4px}
-.tkc-win{text-align:center;font-weight:700;font-size:16px;margin:0 0 10px;color:var(--tkc-good)}
-.tkc-win b{font-size:20px;color:var(--tkc-accent)}
-.tkc-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tkc-col{background:#fff;border:2px solid var(--tkc-line);border-radius:10px;padding:10px;display:flex;flex-direction:column;position:relative}
-.tkc-col.is-best{border-color:var(--tkc-accent)}
-.tkc-col.is-best::before{content:"おトク！";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--tkc-accent);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:0 10px;white-space:nowrap}
-.tkc-col h4{margin:4px 0 2px;font-size:14px;text-align:center}
-.tkc-total{text-align:center;font-size:12px;color:#666;margin:0 0 6px}
-.tkc-total b{display:block;font-size:22px;color:#222;line-height:1.3}
-.tkc-col.is-best .tkc-total b{color:var(--tkc-accent)}
-.tkc-list{list-style:none;margin:0 0 10px;padding:8px 0 0;border-top:1px dashed var(--tkc-line);font-size:12.5px;flex:1}
-.tkc-list li{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
-.tkc-list li span:last-child{font-weight:700;white-space:nowrap;text-align:right}
-.tkc-list li.is-none span:last-child{color:#999;font-weight:400}
-.tkc-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:#888;border-radius:999px;padding:10px 4px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.tkc-col.is-best .tkc-btn{background:var(--tkc-accent);animation:tkc-pulse 1.8s infinite}
-@keyframes tkc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.tkc-col.is-best .tkc-btn{animation:none}}
-.tkc-note{font-size:11.5px;color:#777;margin:10px 0 0}
-@media (max-width:480px){.tkc-body{padding:12px}.tkc-total b{font-size:19px}.tkc-list li{display:block;padding:3px 0;border-bottom:1px dotted #eee}.tkc-list li span{display:block}.tkc-list li span:last-child{font-size:13px}.tkc-btn{font-size:13px}.tkc-sw button{font-size:14px;padding:11px 4px}}
+.tkc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 12px;border-bottom:1px solid var(--tkc-line);font-size:13px}
+.tkc-head .tkc-title{font-weight:700}
+.tkc-head .tkc-date{color:#666;font-size:12px;white-space:nowrap}
+.tkc-body{padding:10px 12px}
+.tkc-sw{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--tkc-main);border-radius:8px;overflow:hidden;margin:0 0 8px}
+.tkc-sw button{font:inherit;font-weight:700;margin:0;padding:0 4px;height:44px;border:0;border-radius:0;background:#fff;color:var(--tkc-main);cursor:pointer}
+.tkc-sw button[aria-pressed="true"]{background:var(--tkc-main);color:#fff}
+.tkc-sw button:focus-visible{outline:3px solid #ffbf47;outline-offset:-3px}
+.tkc .tkc-win{text-align:center;font-weight:700;font-size:15px;margin:10px 0 8px;line-height:1.3}
+.tkc-win b{font-size:24px;color:var(--tkc-accent);padding:0 2px}
+.tkc-tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;font-size:12.5px;border:0}
+.tkc-tbl th,.tkc-tbl td{padding:4px 4px;border:0;border-top:1px solid var(--tkc-line);text-align:center;background:#fff;font-weight:400}
+.tkc-tbl tbody th{text-align:left;color:#555;width:33%}
+.tkc-tbl thead th{border-top:0;font-weight:700;font-size:13px}
+.tkc-tbl thead th:first-child{width:33%}
+.tkc-tbl .tkc-sum th,.tkc-tbl .tkc-sum td{font-weight:700;color:#222}
+.tkc-tbl .tkc-sum td{font-size:18px}
+.tkc-tbl .is-best{background:#fff4ec}
+.tkc-tbl .tkc-sum .is-best{color:var(--tkc-accent)}
+.tkc-tbl .is-none{color:#777}
+.tkc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.tkc-btn,.tkc-btn:visited{display:flex;align-items:center;justify-content:center;height:44px;text-decoration:none;font-weight:700;font-size:14px;border-radius:8px;border:1px solid var(--tkc-main);color:var(--tkc-main);background:#fff}
+.tkc-btn.is-best,.tkc-btn.is-best:visited{background:var(--tkc-accent);border-color:var(--tkc-accent);color:#fff}
+.tkc .tkc-note{font-size:11px;color:#666;margin:8px 0 0;line-height:1.4}
 </style>
 
-<div class="tkc-head"><span class="tkc-date" data-tkc="date"></span><span class="tkc-title" data-tkc="title"></span></div>
+<div class="tkc-head"><span class="tkc-title" data-tkc="title"></span><span class="tkc-date" data-tkc="date"></span></div>
 <div class="tkc-body">
-  <p class="tkc-q"><span>①</span> 契約方法をタップ</p>
-  <div class="tkc-sw" data-tkc="method"></div>
-  <p class="tkc-q"><span>②</span> プランをタップ</p>
-  <div class="tkc-sw" data-tkc="plan"></div>
-  <div class="tkc-result" aria-live="polite">
-    <p class="tkc-win" data-tkc="win"></p>
-    <div class="tkc-cols" data-tkc="cols"></div>
-  </div>
+  <div class="tkc-sw" data-tkc="method" role="group" aria-label="契約方法"></div>
+  <div class="tkc-sw" data-tkc="plan" role="group" aria-label="プラン"></div>
+  <p class="tkc-win" data-tkc="win" aria-live="polite"></p>
+  <table class="tkc-tbl" data-tkc="tbl"></table>
+  <div class="tkc-btns" data-tkc="btns"></div>
   <p class="tkc-note" data-tkc="note"></p>
 </div>
 
@@ -92,56 +82,56 @@ var CONFIG = {
     official: { name: "公式経由", button: "公式で申し込む", url: "#official" },
     referral: { name: "紹介経由", button: "紹介で申し込む", url: "#referral" }
   },
-  note: "※特典の内容は変更される場合があります。お申し込み前に必ず公式サイトでご確認ください。",
+  note: "※金額は相当額です。お申し込み前に公式サイトで最新の内容をご確認ください。",
   periods: [
     {
       start: "2026-12-14", end: "2026-12-24",
-      title: "公式経由と紹介経由の特典総額を比較",
+      title: "どちらがおトク？特典を比較",
       data: {
         change: {
           std: {
-            official: [ {name:"ポイント還元", value:10000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:4400} ],
-            referral: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+            official: [ {name:"ポイント還元", value:10000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:4400} ],
+            referral: [ {name:"ポイント還元", value:12000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"併用不可"} ]
           },
           plus: {
-            official: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:5940} ],
-            referral: [ {name:"ポイント還元", value:14000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+            official: [ {name:"ポイント還元", value:12000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:5940} ],
+            referral: [ {name:"ポイント還元", value:14000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"併用不可"} ]
           }
         },
         new: {
           std: {
-            official: [ {name:"ポイント還元", value:3000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:4400} ],
-            referral: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+            official: [ {name:"ポイント還元", value:3000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:4400} ],
+            referral: [ {name:"ポイント還元", value:5000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"併用不可"} ]
           },
           plus: {
-            official: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:5940} ],
-            referral: [ {name:"ポイント還元", value:7000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+            official: [ {name:"ポイント還元", value:5000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:5940} ],
+            referral: [ {name:"ポイント還元", value:7000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"併用不可"} ]
           }
         }
       }
     },
     {
       start: "2026-12-25", end: "2027-01-11",
-      title: "年末年始キャンペーン｜特典総額を比較",
+      title: "年末年始の特典を比較",
       data: {
         change: {
           std: {
-            official: [ {name:"ポイント還元", value:15000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
-            referral: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+            official: [ {name:"ポイント還元", value:15000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:12000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:0, text:"対象外"} ]
           },
           plus: {
-            official: [ {name:"ポイント還元", value:20000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
-            referral: [ {name:"ポイント還元", value:14000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+            official: [ {name:"ポイント還元", value:20000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:14000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:0, text:"対象外"} ]
           }
         },
         new: {
           std: {
-            official: [ {name:"ポイント還元", value:6000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
-            referral: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+            official: [ {name:"ポイント還元", value:6000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:5000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:0, text:"対象外"} ]
           },
           plus: {
-            official: [ {name:"ポイント還元", value:8000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
-            referral: [ {name:"ポイント還元", value:7000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+            official: [ {name:"ポイント還元", value:8000}, {name:"手数料の免除", value:3850}, {name:"基本料2か月無料", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:7000}, {name:"手数料の免除", value:0, text:"なし（有料）"}, {name:"基本料2か月無料", value:0, text:"対象外"} ]
           }
         }
       }
@@ -171,48 +161,56 @@ function pickPeriod(){
 var state = { period: pickPeriod(), method: Object.keys(CONFIG.methods)[0], plan: Object.keys(CONFIG.plans)[0] };
 
 function buildSwitch(box, dict, key){
-  box.innerHTML = "";
   Object.keys(dict).forEach(function(id){
     var b = document.createElement("button");
-    b.type = "button"; b.textContent = dict[id];
-    b.setAttribute("aria-pressed", state[key] === id ? "true" : "false");
+    b.type = "button"; b.textContent = dict[id]; b.value = id;
     b.addEventListener("click", function(){ state[key] = id; render(); });
     box.appendChild(b);
+  });
+}
+function markSwitch(box, key){
+  Array.prototype.forEach.call(box.children, function(b){
+    b.setAttribute("aria-pressed", b.value === state[key] ? "true" : "false");
   });
 }
 
 function render(){
   var p = CONFIG.periods[state.period];
-  $("date").textContent = md(p.start) + "〜" + md(p.end) + " の特典";
+  $("date").textContent = md(p.start) + "〜" + md(p.end);
   $("title").textContent = p.title;
-  buildSwitch($("method"), CONFIG.methods, "method");
-  buildSwitch($("plan"), CONFIG.plans, "plan");
+  markSwitch($("method"), "method");
+  markSwitch($("plan"), "plan");
 
-  var set = p.data[state.method][state.plan], totals = {}, html = "";
-  Object.keys(CONFIG.routes).forEach(function(r){
+  var set = p.data[state.method][state.plan], R = CONFIG.routes, totals = {};
+  var keys = Object.keys(R), a = keys[0], b = keys[1];
+  keys.forEach(function(r){
     totals[r] = set[r].reduce(function(s, it){ return s + (it.value || 0); }, 0);
   });
-  var keys = Object.keys(totals), a = keys[0], b = keys[1];
   var best = totals[a] === totals[b] ? null : (totals[a] > totals[b] ? a : b);
+  function cls(r, more){ return ' class="' + (r === best ? "is-best " : "") + (more || "") + '"'; }
 
-  keys.forEach(function(r){
-    var rt = CONFIG.routes[r], items = "";
-    set[r].forEach(function(it){
-      var none = !it.value;
-      items += '<li class="'+(none?"is-none":"")+'"><span>'+esc(it.name)+'</span><span>'+esc(it.text || (none ? "なし" : yen(it.value)+"相当"))+'</span></li>';
-    });
-    html += '<div class="tkc-col'+(r===best?" is-best":"")+'">'
-         +  '<h4>'+esc(rt.name)+'</h4>'
-         +  '<p class="tkc-total">特典合計<b>'+yen(totals[r])+'相当</b></p>'
-         +  '<ul class="tkc-list">'+items+'</ul>'
-         +  '<a class="tkc-btn" href="'+esc(rt.url)+'" target="_blank" rel="noopener sponsored">'+esc(rt.button)+'</a></div>';
-  });
-  $("cols").innerHTML = html;
   $("win").innerHTML = best
-    ? esc(CONFIG.routes[best].name) + "のほうが<br><b>" + yen(Math.abs(totals[a]-totals[b])) + "相当</b> おトク！"
+    ? esc(R[best].name) + "が<b>" + yen(Math.abs(totals[a]-totals[b])) + "</b>相当おトク"
     : "どちらも特典合計は同じです";
+
+  var h = "<thead><tr><th></th>" + keys.map(function(r){ return "<th" + cls(r) + ">" + esc(R[r].name) + "</th>"; }).join("") + "</tr></thead><tbody>";
+  h += '<tr class="tkc-sum"><th>特典合計</th>' + keys.map(function(r){ return "<td" + cls(r) + ">" + yen(totals[r]) + "</td>"; }).join("") + "</tr>";
+  set[a].forEach(function(_, i){
+    h += "<tr><th>" + esc(set[a][i].name) + "</th>" + keys.map(function(r){
+      var it = set[r][i], none = !it.value;
+      return "<td" + cls(r, none ? "is-none" : "") + ">" + esc(it.text || (none ? "なし" : yen(it.value))) + "</td>";
+    }).join("") + "</tr>";
+  });
+  $("tbl").innerHTML = h + "</tbody>";
+
+  $("btns").innerHTML = keys.map(function(r){
+    return '<a class="tkc-btn' + (r === best ? " is-best" : "") + '" href="' + esc(R[r].url) + '" rel="noopener sponsored">' + esc(R[r].button) + "</a>";
+  }).join("");
   $("note").textContent = CONFIG.note;
 }
+
+buildSwitch($("method"), CONFIG.methods, "method");
+buildSwitch($("plan"), CONFIG.plans, "plan");
 
 /* デモ用：期間の切り替え（本番では削除できます） */
 window.tkcSetPeriod = function(i){ state.period = i; render(); };
