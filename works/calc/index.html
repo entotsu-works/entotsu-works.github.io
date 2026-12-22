@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作例：特典比較シミュレーター｜えんとつ</title>
+<meta name="robots" content="noindex">
+<style>
+/* ここはデモ用の「ブログ記事」の見た目です（計算機の部品には含まれません） */
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:#f4f6fa;color:#222;line-height:1.8}
+.demo-bar{background:#1d3f8f;color:#fff;font-size:13px;text-align:center;padding:8px 12px}
+.demo-bar a{color:#ffe08a}
+.article{max-width:720px;margin:24px auto;background:#fff;padding:28px 22px;border-radius:8px}
+.article h1{font-size:22px;line-height:1.5;margin:0 0 12px}
+.article h2{font-size:18px;border-left:5px solid #1d3f8f;padding-left:10px;margin:28px 0 12px}
+.article p{margin:0 0 14px}
+.article .memo{font-size:13px;color:#666;background:#f4f6fa;padding:12px 14px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="demo-bar">作例：ブログ記事の本文に計算機を埋め込んだ見本です（会社名・金額はすべて架空）｜<a href="../../">えんとつのサイトへ戻る</a></div>
+
+<div class="article">
+<h1>サンプルモバイルの特典は「公式」と「紹介」どちらがお得？</h1>
+<p>契約方法とプランを選ぶだけで、公式サイト経由と紹介経由の特典合計額を比べられます。</p>
+
+<!-- ▼▼▼ 計算機ここから（WordPressのカスタムHTMLブロックにこの範囲を貼り付け） ▼▼▼ -->
+<div class="tkc" id="tkc">
+<style>
+.tkc{--tkc-main:#1d3f8f;--tkc-accent:#e8590c;--tkc-good:#0b7a43;--tkc-line:#dfe4ee;--tkc-bg:#f6f8fc;
+  max-width:640px;margin:20px auto;border:2px solid var(--tkc-main);border-radius:14px;overflow:hidden;background:#fff;
+  font-size:15px;line-height:1.6;color:#222;box-sizing:border-box}
+.tkc *{box-sizing:border-box}
+.tkc-head{background:var(--tkc-main);color:#fff;padding:12px 16px;text-align:center}
+.tkc-head .tkc-date{display:inline-block;font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.tkc-head .tkc-title{display:block;font-size:17px;font-weight:700}
+.tkc-body{padding:16px}
+.tkc-q{font-weight:700;font-size:14px;margin:0 0 6px}
+.tkc-q span{color:var(--tkc-main)}
+.tkc-sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tkc-sw button{font:inherit;font-weight:700;padding:12px 6px;border:2px solid var(--tkc-line);border-radius:10px;background:#fff;color:#555;cursor:pointer;transition:.15s}
+.tkc-sw button[aria-pressed="true"]{border-color:var(--tkc-main);background:var(--tkc-main);color:#fff}
+.tkc-sw button:focus-visible{outline:3px solid #ffbf47}
+.tkc-result{background:var(--tkc-bg);border-radius:12px;padding:12px;margin-top:4px}
+.tkc-win{text-align:center;font-weight:700;font-size:16px;margin:0 0 10px;color:var(--tkc-good)}
+.tkc-win b{font-size:20px;color:var(--tkc-accent)}
+.tkc-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tkc-col{background:#fff;border:2px solid var(--tkc-line);border-radius:10px;padding:10px;display:flex;flex-direction:column;position:relative}
+.tkc-col.is-best{border-color:var(--tkc-accent)}
+.tkc-col.is-best::before{content:"おトク！";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--tkc-accent);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:0 10px;white-space:nowrap}
+.tkc-col h4{margin:4px 0 2px;font-size:14px;text-align:center}
+.tkc-total{text-align:center;font-size:12px;color:#666;margin:0 0 6px}
+.tkc-total b{display:block;font-size:22px;color:#222;line-height:1.3}
+.tkc-col.is-best .tkc-total b{color:var(--tkc-accent)}
+.tkc-list{list-style:none;margin:0 0 10px;padding:8px 0 0;border-top:1px dashed var(--tkc-line);font-size:12.5px;flex:1}
+.tkc-list li{display:flex;justify-content:space-between;gap:6px;padding:2px 0}
+.tkc-list li span:last-child{font-weight:700;white-space:nowrap;text-align:right}
+.tkc-list li.is-none span:last-child{color:#999;font-weight:400}
+.tkc-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:#888;border-radius:999px;padding:10px 4px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.tkc-col.is-best .tkc-btn{background:var(--tkc-accent);animation:tkc-pulse 1.8s infinite}
+@keyframes tkc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.tkc-col.is-best .tkc-btn{animation:none}}
+.tkc-note{font-size:11.5px;color:#777;margin:10px 0 0}
+@media (max-width:480px){.tkc-body{padding:12px}.tkc-total b{font-size:19px}.tkc-list li{display:block;padding:3px 0;border-bottom:1px dotted #eee}.tkc-list li span{display:block}.tkc-list li span:last-child{font-size:13px}.tkc-btn{font-size:13px}.tkc-sw button{font-size:14px;padding:11px 4px}}
+</style>
+
+<div class="tkc-head"><span class="tkc-date" data-tkc="date"></span><span class="tkc-title" data-tkc="title"></span></div>
+<div class="tkc-body">
+  <p class="tkc-q"><span>①</span> 契約方法をタップ</p>
+  <div class="tkc-sw" data-tkc="method"></div>
+  <p class="tkc-q"><span>②</span> プランをタップ</p>
+  <div class="tkc-sw" data-tkc="plan"></div>
+  <div class="tkc-result" aria-live="polite">
+    <p class="tkc-win" data-tkc="win"></p>
+    <div class="tkc-cols" data-tkc="cols"></div>
+  </div>
+  <p class="tkc-note" data-tkc="note"></p>
+</div>
+
+<script>
+(function(){
+/* ===========================================================
+   ここだけ書き換えれば、期間・特典額・リンクを変更できます
+   ・value：金額（数字のみ）。特典なしは 0
+   ・text ：金額の代わりに出す文字（例："併用不可"）。不要なら省略
+   ・期間は上から順に探し、今日が入る期間を自動で表示します
+   =========================================================== */
+var CONFIG = {
+  methods: { change: "他社から乗り換え", new: "新規契約" },
+  plans:   { std: "スタンダードプラン", plus: "スタンダードV" },
+  routes:  {
+    official: { name: "公式経由", button: "公式で申し込む", url: "#official" },
+    referral: { name: "紹介経由", button: "紹介で申し込む", url: "#referral" }
+  },
+  note: "※特典の内容は変更される場合があります。お申し込み前に必ず公式サイトでご確認ください。",
+  periods: [
+    {
+      start: "2026-12-14", end: "2026-12-24",
+      title: "公式経由と紹介経由の特典総額を比較",
+      data: {
+        change: {
+          std: {
+            official: [ {name:"ポイント還元", value:10000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:4400} ],
+            referral: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+          },
+          plus: {
+            official: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:5940} ],
+            referral: [ {name:"ポイント還元", value:14000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+          }
+        },
+        new: {
+          std: {
+            official: [ {name:"ポイント還元", value:3000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:4400} ],
+            referral: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+          },
+          plus: {
+            official: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:5940} ],
+            referral: [ {name:"ポイント還元", value:7000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"併用不可"} ]
+          }
+        }
+      }
+    },
+    {
+      start: "2026-12-25", end: "2027-01-11",
+      title: "年末年始キャンペーン｜特典総額を比較",
+      data: {
+        change: {
+          std: {
+            official: [ {name:"ポイント還元", value:15000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:12000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+          },
+          plus: {
+            official: [ {name:"ポイント還元", value:20000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:14000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+          }
+        },
+        new: {
+          std: {
+            official: [ {name:"ポイント還元", value:6000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:5000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+          },
+          plus: {
+            official: [ {name:"ポイント還元", value:8000}, {name:"契約事務手数料無料", value:3850}, {name:"基本料2か月0円", value:0, text:"対象外"} ],
+            referral: [ {name:"ポイント還元", value:7000}, {name:"契約事務手数料", value:0, text:"有料"}, {name:"基本料2か月0円", value:0, text:"対象外"} ]
+          }
+        }
+      }
+    }
+  ]
+};
+/* ============ ここから下は変更不要です ============ */
+
+var root = document.getElementById("tkc");
+if (!root) return;
+function $(k){ return root.querySelector('[data-tkc="'+k+'"]'); }
+function yen(n){ return n.toLocaleString("ja-JP") + "円"; }
+function md(s){ var p = s.split("-"); return Number(p[1]) + "/" + Number(p[2]); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function todayStr(){
+  var d = new Date(), z = function(n){ return (n<10?"0":"")+n; };
+  return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());
+}
+function pickPeriod(){
+  var t = todayStr(), ps = CONFIG.periods;
+  for (var i=0;i<ps.length;i++){ if (ps[i].start <= t && t <= ps[i].end) return i; }
+  for (var j=ps.length-1;j>=0;j--){ if (ps[j].start <= t) return j; }
+  return 0;
+}
+
+var state = { period: pickPeriod(), method: Object.keys(CONFIG.methods)[0], plan: Object.keys(CONFIG.plans)[0] };
+
+function buildSwitch(box, dict, key){
+  box.innerHTML = "";
+  Object.keys(dict).forEach(function(id){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = dict[id];
+    b.setAttribute("aria-pressed", state[key] === id ? "true" : "false");
+    b.addEventListener("click", function(){ state[key] = id; render(); });
+    box.appendChild(b);
+  });
+}
+
+function render(){
+  var p = CONFIG.periods[state.period];
+  $("date").textContent = md(p.start) + "〜" + md(p.end) + " の特典";
+  $("title").textContent = p.title;
+  buildSwitch($("method"), CONFIG.methods, "method");
+  buildSwitch($("plan"), CONFIG.plans, "plan");
+
+  var set = p.data[state.method][state.plan], totals = {}, html = "";
+  Object.keys(CONFIG.routes).forEach(function(r){
+    totals[r] = set[r].reduce(function(s, it){ return s + (it.value || 0); }, 0);
+  });
+  var keys = Object.keys(totals), a = keys[0], b = keys[1];
+  var best = totals[a] === totals[b] ? null : (totals[a] > totals[b] ? a : b);
+
+  keys.forEach(function(r){
+    var rt = CONFIG.routes[r], items = "";
+    set[r].forEach(function(it){
+      var none = !it.value;
+      items += '<li class="'+(none?"is-none":"")+'"><span>'+esc(it.name)+'</span><span>'+esc(it.text || (none ? "なし" : yen(it.value)+"相当"))+'</span></li>';
+    });
+    html += '<div class="tkc-col'+(r===best?" is-best":"")+'">'
+         +  '<h4>'+esc(rt.name)+'</h4>'
+         +  '<p class="tkc-total">特典合計<b>'+yen(totals[r])+'相当</b></p>'
+         +  '<ul class="tkc-list">'+items+'</ul>'
+         +  '<a class="tkc-btn" href="'+esc(rt.url)+'" target="_blank" rel="noopener sponsored">'+esc(rt.button)+'</a></div>';
+  });
+  $("cols").innerHTML = html;
+  $("win").innerHTML = best
+    ? esc(CONFIG.routes[best].name) + "のほうが<br><b>" + yen(Math.abs(totals[a]-totals[b])) + "相当</b> おトク！"
+    : "どちらも特典合計は同じです";
+  $("note").textContent = CONFIG.note;
+}
+
+/* デモ用：期間の切り替え（本番では削除できます） */
+window.tkcSetPeriod = function(i){ state.period = i; render(); };
+
+render();
+})();
+</script>
+</div>
+<!-- ▲▲▲ 計算機ここまで ▲▲▲ -->
+
+<p class="memo">デモ用：期間を切り替えて表示を確認できます
+<button type="button" onclick="tkcSetPeriod(0)">12/14〜12/24</button>
+<button type="button" onclick="tkcSetPeriod(1)">12/25〜1/11</button></p>
+
+<h2>この計算機のしくみ</h2>
+<p>HTML・CSS・JavaScriptだけで動く、外部ライブラリなしの軽い部品です。CSSはすべて「tkc-」で始まる名前にしているので、テーマ側のデザインを崩しません。</p>
+<p>特典額や期間は、コードの上の方にある設定欄だけをまとめて書き換える作りです。期間を複数登録しておくと、その日の日付に合った特典が自動で表示されます。</p>
+</div>
+</body>
+</html>
